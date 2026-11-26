@@ -1,826 +1,748 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Japan Trip 2025 - 日本旅行</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --red: #BC002D;
-      --dark-red: #8B0020;
-      --cream: #FDF5E6;
-      --ink: #2C2C2C;
-      --gold: #C9A84C;
-      --light-gold: #E8D5A3;
-      --paper: #F7F0E3;
-      --shadow: rgba(0,0,0,0.08);
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japan Trip 2025 - 日本旅行</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Noto Sans JP', 'Segoe UI', Arial, sans-serif;
+    background: #f5f0e3;
+    color: #2c2c2c;
+    padding: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  h1 {
+    text-align: center;
+    font-family: 'Noto Serif JP', serif;
+    color: #BC002D;
+    font-size: 2.4em;
+    margin-bottom: 0;
+  }
+  .kanji-title {
+    text-align: center;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 3em;
+    color: #C9A84C;
+    margin-bottom: 5px;
+  }
+  .subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 1.1em;
+    margin-bottom: 30px;
+  }
+  .subtitle a {
+    color: #BC002D;
+    text-decoration: none;
+    border-bottom: 1px dashed #BC002D;
+  }
+  .subtitle a:hover { color: #8B0020; }
+
+  /* Info boxes */
+  .info-box {
+    background: #fff8f0;
+    border: 2px solid #BC002D;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .info-box div { min-width: 200px; }
+  .info-box h3 { margin: 0 0 8px 0; color: #BC002D; font-family: 'Noto Serif JP', serif; }
+  .info-box ul { margin: 0; padding-left: 20px; }
+  .info-box li { margin: 4px 0; }
+
+  .phases-box {
+    background: #fff3e0;
+    border: 2px solid #C9A84C;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 30px;
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .phase-card {
+    flex: 1;
+    min-width: 180px;
+    background: white;
+    border-radius: 10px;
+    padding: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    text-align: center;
+  }
+  .phase-card h3 {
+    color: #C9A84C;
+    margin: 0 0 6px 0;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1em;
+  }
+  .phase-card .phase-dates { font-size: 0.85em; color: #888; }
+  .phase-card .phase-nights { font-size: 0.8em; color: #BC002D; font-weight: bold; margin-top: 4px; }
+  .phase-card.hokkaido { border-top: 3px solid #2E7D32; }
+  .phase-card.hokkaido h3 { color: #2E7D32; }
+  .phase-card.kyushu { border-top: 3px solid #6A1B9A; }
+  .phase-card.kyushu h3 { color: #6A1B9A; }
+  .phase-card.kumano { border-top: 3px solid #E65100; }
+  .phase-card.kumano h3 { color: #E65100; }
+  .phase-card.tokyo { border-top: 3px solid #BC002D; }
+  .phase-card.tokyo h3 { color: #BC002D; }
+
+  /* Day cards */
+  .day-card {
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    overflow: hidden;
+    border-left: 5px solid #BC002D;
+  }
+  .day-card.flight { border-left-color: #C9A84C; background: #fffcf5; }
+  .day-card.hokkaido { border-left-color: #2E7D32; }
+  .day-card.kyushu { border-left-color: #6A1B9A; }
+  .day-card.kumano { border-left-color: #E65100; }
+  .day-card.unplanned { border-left-color: #ccc; border-left-style: dashed; opacity: 0.75; }
+
+  details summary {
+    cursor: pointer;
+    padding: 14px 18px;
+    list-style: none;
+    display: grid;
+    grid-template-columns: 60px 90px 1fr 120px 120px auto;
+    align-items: center;
+    gap: 12px;
+    user-select: none;
+  }
+  details summary::-webkit-details-marker { display: none; }
+
+  .s-day { font-weight: bold; font-size: 1.15em; color: #BC002D; font-family: 'Noto Serif JP', serif; }
+  .s-date { color: #666; font-size: 0.9em; }
+  .s-title { font-weight: bold; color: #C9A84C; font-size: 1em; }
+  .s-wake, .s-sleep { font-size: 0.82em; color: #1565c0; text-align: center; }
+  .s-wake span, .s-sleep span { display: block; font-weight: bold; }
+  .s-sleep::before { content: '🛏️'; display: block; font-size: 0.75em; }
+  .arrow { font-size: 1.2em; color: #999; transition: transform 0.2s; }
+  details[open] .arrow { transform: rotate(90deg); }
+
+  details summary:hover { background: #fdf5e6; }
+  .day-card.flight details summary:hover { background: #fff8e1; }
+  .day-card.hokkaido details summary:hover { background: #f0f7f0; }
+  .day-card.kyushu details summary:hover { background: #f5f0fa; }
+  .day-card.kumano details summary:hover { background: #fff5f0; }
+
+  .day-detail {
+    padding: 0 20px 20px 20px;
+    border-top: 1px solid #e8e8e8;
+    animation: fadeIn 0.2s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .day-detail h3 { color: #BC002D; margin: 16px 0 8px 0; font-size: 1.05em; font-family: 'Noto Serif JP', serif; }
+  .day-detail p { margin: 6px 0; line-height: 1.7; }
+  .day-detail ul { margin: 6px 0; padding-left: 20px; }
+  .day-detail li { margin: 4px 0; line-height: 1.6; }
+  .day-detail .time-block { margin: 10px 0; padding: 10px 14px; background: #faf8f2; border-radius: 8px; }
+  .day-detail .time-block b { color: #BC002D; }
+  .day-detail .tip { background: #fff8e1; border-left: 3px solid #C9A84C; padding: 8px 12px; border-radius: 6px; margin: 10px 0; font-size: 0.92em; }
+
+  .tag {
+    display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.78em; margin: 2px;
+  }
+  .tag-food { background: #FFF3E0; color: #E65100; }
+  .tag-nature { background: #e3f2fd; color: #1565c0; }
+  .tag-culture { background: #fce4ec; color: #c62828; }
+  .tag-drive { background: #f3e5f5; color: #6a1b9a; }
+  .tag-city { background: #e8f5e9; color: #2e7d32; }
+  .tag-onsen { background: #e0f7fa; color: #00695c; }
+  .tag-hike { background: #fff3e0; color: #e65100; }
+
+  .location-badge {
+    display: inline-block; background: #BC002D; color: white; font-size: 0.7rem;
+    padding: 2px 10px; border-radius: 20px; letter-spacing: 0.05em; font-weight: 700;
+  }
+  .location-badge.hokkaido { background: #2E7D32; }
+  .location-badge.kyushu { background: #6A1B9A; }
+  .location-badge.kumano { background: #E65100; }
+  .location-badge.transit { background: #C9A84C; color: #2c2c2c; }
+
+  .hotel-info { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(0,0,0,0.06); font-size: 0.85em; color: #888; }
+  .hotel-info strong { color: #C9A84C; }
+
+  .day-map { margin-top: 14px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0,0,0,0.08); }
+  .day-map iframe { width: 100%; height: 280px; border: 0; display: block; }
+
+  .food-tag {
+    display: inline-block; background: #FFF3E0; color: #E65100; font-size: 0.75rem;
+    padding: 2px 8px; border-radius: 4px; margin: 2px 4px 2px 0;
+  }
+
+  .expand-btns { text-align: center; margin-bottom: 16px; }
+  .expand-btns button {
+    background: #BC002D; color: white; border: none; padding: 8px 18px;
+    border-radius: 8px; cursor: pointer; margin: 0 6px; font-size: 0.9em; font-family: inherit;
+    transition: background 0.3s;
+  }
+  .expand-btns button:hover { background: #8B0020; }
+
+  .legend { margin-top: 30px; text-align: center; font-size: 0.85em; color: #999; }
+
+  footer {
+    text-align: center; padding: 40px 20px; color: #aaa; font-size: 0.8rem; margin-top: 40px;
+  }
+  footer::before {
+    content: ''; display: block; width: 60px; height: 2px; background: #C9A84C; margin: 0 auto 20px;
+  }
+  footer .jp-footer { font-family: 'Noto Serif JP', serif; font-size: 1.2rem; color: #BC002D; margin-bottom: 8px; }
+
+  @media (max-width: 700px) {
+    body { padding: 10px; }
+    h1 { font-size: 1.6em; }
+    .kanji-title { font-size: 2em; }
+    .subtitle { font-size: 0.9em; }
+    .info-box { padding: 12px; gap: 16px; }
+    .info-box div { min-width: unset; width: 100%; }
+    .phases-box { padding: 12px; gap: 10px; }
+    .phase-card { min-width: unset; }
+    details summary {
+      grid-template-columns: auto 1fr auto;
+      grid-template-rows: auto auto;
+      gap: 4px 10px;
+      padding: 10px 12px;
     }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'Noto Sans JP', sans-serif;
-      background: var(--cream);
-      color: var(--ink);
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    /* Decorative background pattern */
-    body::before {
-      content: '';
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background-image:
-        radial-gradient(circle at 20% 50%, rgba(188,0,45,0.03) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(201,168,76,0.05) 0%, transparent 50%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* ---- HERO ---- */
-    .hero {
-      position: relative;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background: linear-gradient(180deg, #1a0a0a 0%, #2C1810 40%, #3D2317 100%);
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background:
-        radial-gradient(ellipse at 50% 30%, rgba(188,0,45,0.15) 0%, transparent 60%),
-        radial-gradient(ellipse at 30% 70%, rgba(201,168,76,0.1) 0%, transparent 50%);
-    }
-
-    .hero-sun {
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--red) 0%, var(--dark-red) 70%, transparent 100%);
-      box-shadow: 0 0 80px rgba(188,0,45,0.4), 0 0 160px rgba(188,0,45,0.2);
-      margin-bottom: 40px;
-      position: relative;
-      z-index: 1;
-      animation: pulse 4s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 80px rgba(188,0,45,0.4), 0 0 160px rgba(188,0,45,0.2); }
-      50% { box-shadow: 0 0 100px rgba(188,0,45,0.5), 0 0 200px rgba(188,0,45,0.3); }
-    }
-
-    .hero h1 {
-      font-family: 'Noto Serif JP', serif;
-      font-size: 4rem;
-      color: var(--cream);
-      position: relative;
-      z-index: 1;
-      letter-spacing: 0.1em;
-    }
-
-    .hero .kanji {
-      font-family: 'Noto Serif JP', serif;
-      font-size: 6rem;
-      color: var(--gold);
-      display: block;
-      margin-bottom: 10px;
-      text-shadow: 0 0 40px rgba(201,168,76,0.3);
-    }
-
-    .hero .subtitle {
-      font-size: 1.2rem;
-      color: var(--light-gold);
-      margin-top: 20px;
-      font-weight: 300;
-      letter-spacing: 0.3em;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero .dates {
-      font-size: 1rem;
-      color: rgba(253,245,230,0.6);
-      margin-top: 12px;
-      letter-spacing: 0.15em;
-      position: relative;
-      z-index: 1;
-    }
-
-    .sheet-link {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 10px 28px;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      text-decoration: none;
-      font-size: 0.85rem;
-      letter-spacing: 0.15em;
-      border-radius: 4px;
-      position: relative;
-      z-index: 1;
-      transition: background 0.3s, color 0.3s;
-    }
-
-    .sheet-link:hover {
-      background: var(--gold);
-      color: var(--ink);
-    }
-
-    .scroll-hint {
-      position: absolute;
-      bottom: 40px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: rgba(253,245,230,0.4);
-      font-size: 0.8rem;
-      letter-spacing: 0.2em;
-      z-index: 1;
-      animation: bounce 2s ease-in-out infinite;
-    }
-
-    .scroll-hint::after {
-      content: '';
-      display: block;
-      width: 1px;
-      height: 40px;
-      background: rgba(253,245,230,0.3);
-      margin: 10px auto 0;
-    }
-
-    @keyframes bounce {
-      0%, 100% { transform: translateX(-50%) translateY(0); }
-      50% { transform: translateX(-50%) translateY(8px); }
-    }
-
-    /* ---- MAIN CONTENT ---- */
-    .content {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 60px 20px 100px;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Section headers */
-    .section-header {
-      text-align: center;
-      margin: 80px 0 50px;
-      position: relative;
-    }
-
-    .section-header::before,
-    .section-header::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      width: 80px;
-      height: 1px;
-      background: var(--gold);
-    }
-
-    .section-header::before { left: calc(50% - 200px); }
-    .section-header::after { right: calc(50% - 200px); }
-
-    .section-header h2 {
-      font-family: 'Noto Serif JP', serif;
-      font-size: 2rem;
-      color: var(--dark-red);
-      display: inline-block;
-      background: var(--cream);
-      padding: 0 30px;
-      position: relative;
-    }
-
-    .section-header .jp {
-      display: block;
-      font-size: 1rem;
-      color: var(--gold);
-      font-weight: 400;
-      margin-top: 4px;
-    }
-
-    /* ---- TIMELINE ---- */
-    .timeline {
-      position: relative;
-      padding-left: 60px;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 20px;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      background: linear-gradient(to bottom, var(--red), var(--gold), var(--red));
-    }
-
-    .day-card {
-      position: relative;
-      margin-bottom: 30px;
-      background: var(--paper);
-      border-radius: 8px;
-      padding: 28px 32px;
-      box-shadow: 0 2px 20px var(--shadow);
-      border-left: 3px solid var(--red);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .day-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 30px rgba(0,0,0,0.12);
-    }
-
-    .day-card::before {
-      content: '';
-      position: absolute;
-      left: -49px;
-      top: 32px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--red);
-      border: 3px solid var(--cream);
-      box-shadow: 0 0 0 2px var(--red);
-    }
-
-    .day-card.empty {
-      background: transparent;
-      box-shadow: none;
-      border-left: 3px solid var(--light-gold);
-      padding: 16px 32px;
-      opacity: 0.6;
-    }
-
-    .day-card.empty::before {
-      background: var(--light-gold);
-      box-shadow: 0 0 0 2px var(--light-gold);
-      width: 10px;
-      height: 10px;
-      left: -47px;
-      top: 22px;
-    }
-
-    .day-card.flight {
-      border-left-color: var(--gold);
-      background: linear-gradient(135deg, var(--paper) 0%, #FFF8E7 100%);
-    }
-
-    .day-card.flight::before {
-      background: var(--gold);
-      box-shadow: 0 0 0 2px var(--gold);
-    }
-
-    .day-header {
-      display: flex;
-      align-items: baseline;
-      gap: 16px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .day-number {
-      font-family: 'Noto Serif JP', serif;
-      font-size: 1.4rem;
-      color: var(--dark-red);
-      font-weight: 700;
-      min-width: 70px;
-    }
-
-    .day-date {
-      font-size: 0.85rem;
-      color: #888;
-      letter-spacing: 0.05em;
-    }
-
-    .day-dow {
-      font-size: 0.75rem;
-      color: #aaa;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    .location-badge {
-      display: inline-block;
-      background: var(--red);
-      color: white;
-      font-size: 0.7rem;
-      padding: 2px 10px;
-      border-radius: 20px;
-      letter-spacing: 0.05em;
-      font-weight: 700;
-    }
-
-    .location-badge.hokkaido {
-      background: #2E7D32;
-    }
-
-    .location-badge.paris {
-      background: #1565C0;
-    }
-
-    .location-badge.transit {
-      background: var(--gold);
-      color: var(--ink);
-    }
-
-    .day-title {
-      font-family: 'Noto Serif JP', serif;
-      font-size: 1.1rem;
-      color: var(--ink);
-      margin: 10px 0 8px;
-    }
-
-    .day-details {
-      font-size: 0.9rem;
-      color: #555;
-      line-height: 1.8;
-    }
-
-    .day-details ul {
-      list-style: none;
-      padding: 0;
-      margin-top: 8px;
-    }
-
-    .day-details ul li {
-      padding: 3px 0 3px 20px;
-      position: relative;
-    }
-
-    .day-details ul li::before {
-      content: '\25C6';
-      position: absolute;
-      left: 0;
-      color: var(--red);
-      font-size: 0.6rem;
-      top: 6px;
-    }
-
-    .hotel-info {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(0,0,0,0.06);
-      font-size: 0.8rem;
-      color: #888;
-    }
-
-    .hotel-info strong {
-      color: var(--gold);
-    }
-
-    .food-tag {
-      display: inline-block;
-      background: #FFF3E0;
-      color: #E65100;
-      font-size: 0.75rem;
-      padding: 2px 8px;
-      border-radius: 4px;
-      margin: 2px 4px 2px 0;
-    }
-
-    /* ---- OVERVIEW TABLE ---- */
-    .overview-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 20px 0;
-      font-size: 0.85rem;
-    }
-
-    .overview-table thead th {
-      background: var(--dark-red);
-      color: var(--cream);
-      padding: 12px 16px;
-      text-align: left;
-      font-weight: 400;
-      letter-spacing: 0.05em;
-    }
-
-    .overview-table tbody td {
-      padding: 10px 16px;
-      border-bottom: 1px solid rgba(0,0,0,0.06);
-    }
-
-    .overview-table tbody tr:nth-child(even) {
-      background: rgba(0,0,0,0.02);
-    }
-
-    .overview-table tbody tr:hover {
-      background: rgba(188,0,45,0.03);
-    }
-
-    /* ---- UNPLANNED DAYS ---- */
-    .unplanned-group {
-      position: relative;
-      margin-bottom: 30px;
-      background: var(--paper);
-      border-radius: 8px;
-      padding: 24px 32px;
-      box-shadow: 0 2px 12px var(--shadow);
-      border-left: 3px dashed var(--light-gold);
-      opacity: 0.7;
-    }
-
-    .unplanned-group::before {
-      content: '';
-      position: absolute;
-      left: -48px;
-      top: 28px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--light-gold);
-      border: 3px solid var(--cream);
-    }
-
-    .unplanned-label {
-      font-family: 'Noto Serif JP', serif;
-      font-size: 1rem;
-      color: #999;
-      font-style: italic;
-    }
-
-    .unplanned-note {
-      font-size: 0.8rem;
-      color: #bbb;
-      margin-top: 4px;
-    }
-
-    /* ---- DAY MAP ---- */
-    .day-map {
-      margin-top: 16px;
-      border-radius: 6px;
-      overflow: hidden;
-      border: 1px solid rgba(0,0,0,0.08);
-    }
-
-    .day-map iframe {
-      width: 100%;
-      height: 300px;
-      border: 0;
-      display: block;
-    }
-
-    /* ---- FOOTER ---- */
-    footer {
-      text-align: center;
-      padding: 60px 20px;
-      color: #aaa;
-      font-size: 0.8rem;
-      position: relative;
-    }
-
-    footer::before {
-      content: '';
-      display: block;
-      width: 60px;
-      height: 2px;
-      background: var(--gold);
-      margin: 0 auto 30px;
-    }
-
-    footer .jp-footer {
-      font-family: 'Noto Serif JP', serif;
-      font-size: 1.2rem;
-      color: var(--dark-red);
-      margin-bottom: 10px;
-    }
-
-    /* ---- RESPONSIVE ---- */
-    @media (max-width: 768px) {
-      .hero h1 { font-size: 2.5rem; }
-      .hero .kanji { font-size: 3.5rem; }
-      .hero-sun { width: 120px; height: 120px; }
-      .content { padding: 40px 16px 80px; }
-      .timeline { padding-left: 40px; }
-      .timeline::before { left: 10px; }
-      .day-card { padding: 20px; }
-      .day-card::before { left: -37px; }
-      .day-card.empty::before { left: -35px; }
-      .unplanned-group::before { left: -36px; }
-      .section-header::before, .section-header::after { width: 40px; }
-      .section-header::before { left: calc(50% - 140px); }
-      .section-header::after { right: calc(50% - 140px); }
-    }
-  </style>
+    .s-day { grid-row: 1; grid-column: 1; }
+    .s-date { grid-row: 2; grid-column: 1; font-size: 0.8em; }
+    .s-title { grid-row: 1 / 3; grid-column: 2; font-size: 0.9em; align-self: center; }
+    .s-wake, .s-sleep { display: none; }
+    .arrow { grid-row: 1 / 3; grid-column: 3; }
+    .day-detail { padding: 0 12px 14px 12px; }
+    .day-map iframe { height: 200px; }
+  }
+</style>
 </head>
 <body>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-sun"></div>
-    <h1>
-      <span class="kanji">日本旅行</span>
-      Japan Trip
-    </h1>
-    <p class="subtitle">SEPTEMBER &mdash; OCTOBER 2025</p>
-    <p class="dates">Tel Aviv &rarr; Paris &rarr; Tokyo &rarr; Hokkaido &rarr; Tokyo &rarr; Home</p>
-    <a href="https://docs.google.com/spreadsheets/d/1c6urSAtl_m91gZguyQVGO4FCa-ClaUPs8OIfyOL9lDg/edit?usp=sharing" target="_blank" class="sheet-link">Open Spreadsheet</a>
-    <div class="scroll-hint">SCROLL</div>
-  </section>
+<div class="kanji-title">日本旅行</div>
+<h1>Japan Trip 2025</h1>
+<p class="subtitle">September 9 &ndash; October 1 &bull; 22 days &bull; <a href="https://docs.google.com/spreadsheets/d/1c6urSAtl_m91gZguyQVGO4FCa-ClaUPs8OIfyOL9lDg/edit?usp=sharing" target="_blank">Open Spreadsheet</a></p>
 
-  <!-- CONTENT -->
-  <div class="content">
+<div class="info-box">
+  <div>
+    <h3>✈ Flights</h3>
+    <ul>
+      <li><b>Outbound:</b> Tel Aviv → Paris → Tokyo, Sep 10-11</li>
+      <li><b>Hokkaido:</b> Tokyo → Sapporo, Sep 12 (09:30-11:10)</li>
+      <li><b>Kyushu:</b> Sapporo → Fukuoka, Sep 17</li>
+      <li><b>Return:</b> Tokyo → Home, Oct 1 at 21:30</li>
+    </ul>
+  </div>
+  <div>
+    <h3>🚗 Transport</h3>
+    <ul>
+      <li>Rental car in Hokkaido (Sep 12-17)</li>
+      <li>JR trains for inter-city travel</li>
+      <li>Kumano Kodo on foot</li>
+    </ul>
+  </div>
+  <div>
+    <h3>🗾 Route</h3>
+    <ul>
+      <li>Paris → Tokyo → Hokkaido</li>
+      <li>Hokkaido → Kyushu</li>
+      <li>Kyushu → Kumano Kodo → Tokyo</li>
+    </ul>
+  </div>
+</div>
 
-    <!-- OVERVIEW -->
-    <div class="section-header">
-      <h2>Overview <span class="jp">概要</span></h2>
+<div class="phases-box">
+  <div class="phase-card hokkaido">
+    <h3>Hokkaido 北海道</h3>
+    <div class="phase-dates">Sep 12 – 17</div>
+    <div class="phase-nights">6 days</div>
+  </div>
+  <div class="phase-card kyushu">
+    <h3>Kyushu 九州</h3>
+    <div class="phase-dates">Sep 18 – 25</div>
+    <div class="phase-nights">8 days</div>
+  </div>
+  <div class="phase-card kumano">
+    <h3>Kumano Kodo 熊野古道</h3>
+    <div class="phase-dates">Sep 26 – 28</div>
+    <div class="phase-nights">3 days</div>
+  </div>
+  <div class="phase-card tokyo">
+    <h3>Tokyo 東京</h3>
+    <div class="phase-dates">Sep 29 – Oct 1</div>
+    <div class="phase-nights">3 days</div>
+  </div>
+</div>
+
+<div class="expand-btns">
+  <button onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">Expand All</button>
+  <button onclick="document.querySelectorAll('details').forEach(d=>d.open=false)">Collapse All</button>
+</div>
+
+<!-- ==================== DAY -1 ==================== -->
+<div class="day-card">
+<details>
+  <summary>
+    <span class="s-day">Day -1</span>
+    <span class="s-date">Wed Sep 9</span>
+    <span class="s-title">Paris — Pre-departure</span>
+    <span class="s-wake"><span>Paris</span></span>
+    <span class="s-sleep"><span>Paris</span></span>
+    <span class="arrow">▶</span>
+  </summary>
+  <div class="day-detail">
+    <div class="time-block">
+      Starting point before the long journey east.
     </div>
+    <span class="tag tag-city">City</span>
+  </div>
+</details>
+</div>
 
-    <table class="overview-table">
-      <thead>
-        <tr>
-          <th>Phase</th>
-          <th>Dates</th>
-          <th>Location</th>
-          <th>Days</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Pre-trip</td>
-          <td>Sep 9</td>
-          <td>Paris</td>
-          <td>1</td>
-        </tr>
-        <tr>
-          <td>Travel</td>
-          <td>Sep 10 - 11</td>
-          <td>Tel Aviv &rarr; Paris &rarr; Tokyo</td>
-          <td>2</td>
-        </tr>
-        <tr>
-          <td>Hokkaido</td>
-          <td>Sep 12 - 17</td>
-          <td>Sapporo &amp; surroundings</td>
-          <td>6</td>
-        </tr>
-        <tr>
-          <td>To be planned</td>
-          <td>Sep 18 - 28</td>
-          <td>TBD</td>
-          <td>11</td>
-        </tr>
-        <tr>
-          <td>Tokyo</td>
-          <td>Sep 29 - Oct 1</td>
-          <td>Tokyo</td>
-          <td>3</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <!-- ITINERARY -->
-    <div class="section-header">
-      <h2>Itinerary <span class="jp">旅程</span></h2>
+<!-- ==================== DAY 0 ==================== -->
+<div class="day-card flight">
+<details>
+  <summary>
+    <span class="s-day">Day 0</span>
+    <span class="s-date">Thu Sep 10</span>
+    <span class="s-title">Tel Aviv → Paris → Tokyo</span>
+    <span class="s-wake"><span>Home</span></span>
+    <span class="s-sleep"><span>Plane ✈</span></span>
+    <span class="arrow">▶</span>
+  </summary>
+  <div class="day-detail">
+    <div class="time-block">
+      <b>Afternoon:</b> Tel Aviv to Paris — 16:30 – 20:10
     </div>
+    <div class="time-block">
+      <b>Night:</b> Paris to Tokyo — 22:00 – next day 18:30
+    </div>
+    <span class="tag tag-drive">Transit</span>
+    <div class="hotel-info"><strong>Sleep:</strong> On the plane</div>
+  </div>
+</details>
+</div>
 
-    <div class="timeline">
+<!-- ==================== DAY 1 ==================== -->
+<div class="day-card flight">
+<details>
+  <summary>
+    <span class="s-day">Day 1</span>
+    <span class="s-date">Fri Sep 11</span>
+    <span class="s-title">Arrival in Tokyo — 東京到着</span>
+    <span class="s-wake"><span>Plane ✈</span></span>
+    <span class="s-sleep"><span>Tokyo</span></span>
+    <span class="arrow">▶</span>
+  </summary>
+  <div class="day-detail">
+    <div class="time-block">
+      <b>Evening:</b> Arriving to Tokyo at 18:30. Hotel near Haneda Airport.
+    </div>
+    <p>Evening exploration around the area.</p>
+    <span class="tag tag-city">City</span>
+    <span class="location-badge">Honshu</span>
+    <div class="hotel-info"><strong>Hotel:</strong> Haneda Airport area, Tokyo</div>
+    <div class="day-map">
+      <iframe src="https://maps.google.com/maps?q=Haneda+Airport,+Tokyo&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</details>
+</div>
 
-      <!-- Day -1 -->
-      <div class="day-card">
-        <div class="day-header">
-          <span class="day-number">Day -1</span>
-          <span class="day-date">Sep 9</span>
-          <span class="day-dow">Wednesday</span>
-          <span class="location-badge paris">Paris</span>
-        </div>
-        <div class="day-title">Paris - Pre-departure</div>
-        <div class="day-details">
-          Starting point before the long journey east.
-        </div>
-        <div class="day-map">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Tour_Eiffel_Wikimedia_Commons.jpg/800px-Tour_Eiffel_Wikimedia_Commons.jpg" alt="Eiffel Tower, Paris" style="width:100%; height:250px; object-fit:cover; display:block;">
-        </div>
-      </div>
+<!-- ==================== DAY 2 ==================== -->
+<div class="day-card hokkaido">
+<details>
+  <summary>
+    <span class="s-day">Day 2</span>
+    <span class="s-date">Sat Sep 12</span>
+    <span class="s-title">Sapporo Day 1 — 札幌</span>
+    <span class="s-wake"><span>Tokyo</span></span>
+    <span class="s-sleep"><span>Sapporo</span></span>
+    <span class="arrow">▶</span>
+  </summary>
+  <div class="day-detail">
+    <div class="time-block">
+      <b>Morning:</b> Flight 09:30 → New Chitose Airport 11:10. Rent a car. (~1 hour drive to Sapporo)
+    </div>
+    <div class="time-block">
+      <b>Afternoon &amp; Evening:</b> Explore Sapporo
+    </div>
+    <h3>Sights</h3>
+    <ul>
+      <li>Sapporo TV Tower — テレビ塔</li>
+      <li>Clock Tower — 時計台</li>
+      <li>Odori Park — 大通公園</li>
+      <li>Nakajima Park &amp; Maruyama Park</li>
+      <li>Susukino District (Nikka Whiskey Sign)</li>
+      <li>Observation Deck, Mount Moiwa — 藻岩山</li>
+      <li>Nijo Market — 二条市場</li>
+      <li>AOAO SAPPORO Aquarium</li>
+    </ul>
+    <div style="margin-top:10px;">
+      <span class="food-tag">Sapporo Miso Ramen</span>
+      <span class="food-tag">Genghis Khan BBQ</span>
+      <span class="food-tag">Soup Curry</span>
+      <span class="food-tag">King Crab</span>
+    </div>
+    <div class="tip">Sapporo Autumn Fest may be running!</div>
+    <span class="tag tag-city">City</span>
+    <span class="tag tag-food">Food</span>
+    <span class="location-badge hokkaido">Hokkaido</span>
+    <div class="hotel-info"><strong>Hotel:</strong> Sapporo</div>
+    <div class="day-map">
+      <iframe src="https://maps.google.com/maps?saddr=Sapporo+TV+Tower&daddr=Sapporo+Clock+Tower+to:Odori+Park,+Sapporo+to:Nakajima+Park,+Sapporo+to:Susukino,+Sapporo+to:Mount+Moiwa,+Sapporo+to:Nijo+Market,+Sapporo&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</details>
+</div>
 
-      <!-- Day 0 -->
-      <div class="day-card flight">
-        <div class="day-header">
-          <span class="day-number">Day 0</span>
-          <span class="day-date">Sep 10</span>
-          <span class="day-dow">Thursday</span>
-          <span class="location-badge transit">Transit</span>
-        </div>
-        <div class="day-title">Tel Aviv &rarr; Paris &rarr; Tokyo</div>
-        <div class="day-details">
-          <ul>
-            <li>Tel Aviv to Paris: 16:30 - 20:10</li>
-            <li>Paris to Tokyo: 22:00 - next day 18:30</li>
-          </ul>
-        </div>
-        <div class="hotel-info"><strong>Sleep:</strong> On the plane</div>
-      </div>
+<!-- ==================== DAY 3 ==================== -->
+<div class="day-card hokkaido">
+<details>
+  <summary>
+    <span class="s-day">Day 3</span>
+    <span class="s-date">Sun Sep 13</span>
+    <span class="s-title">NW Sapporo — Shakotan &amp; Otaru</span>
+    <span class="s-wake"><span>Sapporo</span></span>
+    <span class="s-sleep"><span>Sapporo</span></span>
+    <span class="arrow">▶</span>
+  </summary>
+  <div class="day-detail">
+    <p>Scenic coastal drive through Shakotan Peninsula and charming Otaru.</p>
+    <div class="tip">Sapporo → Cape Kamui is ~2 hours. The walking path closes early (4-5 PM), so head out in the morning!</div>
+    <h3>Shakotan Peninsula</h3>
+    <ul>
+      <li>Cape Kamui — 神威岬</li>
+      <li>Nozuka Campground</li>
+      <li>Shimamui Coast — 島武意海岸</li>
+      <li>Candle Rock</li>
+    </ul>
+    <h3>Yoichi</h3>
+    <ul>
+      <li>Ebisu Rock &amp; Daikoku Rock</li>
+      <li>Kakizaki Shoten</li>
+      <li>Vineyards of Yoichi — 余市ワイナリー</li>
+    </ul>
+    <h3>Otaru — 小樽</h3>
+    <ul>
+      <li>Ranshima Beach</li>
+      <li>Otaru Canal — 小樽運河</li>
+      <li>Denuki Kouji</li>
+      <li>Kamaei</li>
+      <li>Sakaimachi Street — 堺町通り</li>
+      <li>Music Box Museum — オルゴール堂</li>
+      <li>LeTAO</li>
+    </ul>
+    <span class="tag tag-nature">Nature</span>
+    <span class="tag tag-drive">Drive</span>
+    <span class="tag tag-culture">Culture</span>
+    <span class="location-badge hokkaido">Hokkaido</span>
+    <div class="hotel-info"><strong>Hotel:</strong> Sapporo</div>
+    <div class="day-map">
+      <iframe src="https://maps.google.com/maps?saddr=Cape+Kamui,+Shakotan,+Hokkaido&daddr=Shimamui+Coast,+Shakotan+to:Yoichi,+Hokkaido+to:Otaru+Canal,+Otaru+to:Sakaimachi+Street,+Otaru+to:Otaru+Music+Box+Museum,+Otaru&t=&z=10&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</details>
+</div>
 
-      <!-- Day 1 -->
-      <div class="day-card flight">
-        <div class="day-header">
-          <span class="day-number">Day 1</span>
-          <span class="day-date">Sep 11</span>
-          <span class="day-dow">Friday</span>
-          <span class="location-badge">Honshu</span>
-        </div>
-        <div class="day-title">Arrival in Tokyo - 東京到着</div>
-        <div class="day-details">
-          <ul>
-            <li>Arriving at Tokyo at 18:30</li>
-            <li>Hotel near Haneda Airport</li>
-            <li>Evening exploration of Tokyo</li>
-          </ul>
-        </div>
-        <div class="hotel-info"><strong>Hotel:</strong> Haneda Airport area, Tokyo</div>
-        <div class="day-map">
-          <iframe src="https://maps.google.com/maps?q=Haneda+Airport,+Tokyo&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
-        </div>
-      </div>
+<!-- ==================== DAY 4 ==================== -->
+<div class="day-card hokkaido">
+<details>
+  <summary>
+    <span class="s-day">Day 4</span>
+    <span class="s-date">Mon Sep 14</span>
+    <span class="s-title">South of Sapporo — Noboribetsu 登別</span>
+    <span class="s-wake"><span>Sapporo</span></span>
+    <span class="s-sleep"><span>Sapporo</span></span>
+    <span class="arrow">▶</span>
+  </summary>
+  <div class="day-detail">
+    <p>Day trip south to the volcanic hot spring town of Noboribetsu.</p>
+    <h3>Sights</h3>
+    <ul>
+      <li><a href="https://en.wikipedia.org/wiki/Hill_of_the_Buddha" target="_blank">Hill of the Buddha</a> — 頭大仏殿 — A 13.5m Buddha statue hidden inside a lavender-covered hill, designed by Tadao Ando. Located at Makomanai Takino Cemetery, Sapporo.</li>
+      <li>Jigokudani Hell Valley — 地獄谷</li>
+      <li>Oyunuma Natural Footbath — hike with hot rivers</li>
+    </ul>
+    <span class="tag tag-nature">Nature</span>
+    <span class="tag tag-onsen">Onsen</span>
+    <span class="tag tag-drive">Drive</span>
+    <span class="location-badge hokkaido">Hokkaido</span>
+    <div class="hotel-info"><strong>Hotel:</strong> Sapporo</div>
+    <div class="day-map">
+      <iframe src="https://maps.google.com/maps?saddr=Sapporo+Station,+Sapporo&daddr=Noboribetsu,+Hokkaido&t=&z=9&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</details>
+</div>
 
-      <!-- Day 2 -->
-      <div class="day-card">
-        <div class="day-header">
-          <span class="day-number">Day 2</span>
-          <span class="day-date">Sep 12</span>
-          <span class="day-dow">Saturday</span>
-          <span class="location-badge hokkaido">Hokkaido</span>
-        </div>
-        <div class="day-title">Sapporo Day 1 - 札幌</div>
-        <div class="day-details">
-          Flight 09:30 &rarr; New Chitose Airport 11:10. Rent a car.
-          <ul>
-            <li>Sapporo TV Tower - テレビ塔</li>
-            <li>Clock Tower - 時計台</li>
-            <li>Odori Park - 大通公園</li>
-            <li>Nakajima Park &amp; Maruyama Park</li>
-            <li>Susukino District (Nikka Whiskey Sign)</li>
-            <li>Observation Deck, Mount Moiwa - 藻岩山</li>
-            <li>Nijo Market - 二条市場</li>
-          </ul>
-          <div style="margin-top:10px;">
-            <span class="food-tag">Sapporo Miso Ramen</span>
-            <span class="food-tag">Genghis Khan BBQ</span>
-            <span class="food-tag">Soup Curry</span>
-          </div>
-          <div style="margin-top:6px; font-size:0.8rem; color:#999;">Sapporo Autumn Fest may be running</div>
-        </div>
-        <div class="hotel-info"><strong>Hotel:</strong> Sapporo</div>
-        <div class="day-map">
-          <iframe src="https://maps.google.com/maps?saddr=Sapporo+TV+Tower&daddr=Sapporo+Clock+Tower+to:Odori+Park,+Sapporo+to:Nakajima+Park,+Sapporo+to:Maruyama+Park,+Sapporo+to:Susukino,+Sapporo+to:Mount+Moiwa,+Sapporo+to:Nijo+Market,+Sapporo&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
-        </div>
-      </div>
+<!-- ==================== DAY 5 ==================== -->
+<div class="day-card hokkaido">
+<details>
+  <summary>
+    <span class="s-day">Day 5</span>
+    <span class="s-date">Tue Sep 15</span>
+    <span class="s-title">North of Sapporo → Furano 富良野</span>
+    <span class="s-wake"><span>Sapporo</span></span>
+    <span class="s-sleep"><span>Furano</span></span>
+    <span class="arrow">▶</span>
+  </summary>
+  <div class="day-detail">
+    <div class="time-block">
+      Travel north from Sapporo through scenic countryside to Furano.
+    </div>
+    <span class="tag tag-drive">Drive</span>
+    <span class="tag tag-nature">Nature</span>
+    <span class="location-badge hokkaido">Hokkaido</span>
+    <div class="hotel-info"><strong>Hotel:</strong> Furano</div>
+    <div class="day-map">
+      <iframe src="https://maps.google.com/maps?saddr=Sapporo,+Hokkaido&daddr=Furano,+Hokkaido&t=&z=9&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</details>
+</div>
 
-      <!-- Day 3 -->
-      <div class="day-card">
-        <div class="day-header">
-          <span class="day-number">Day 3</span>
-          <span class="day-date">Sep 13</span>
-          <span class="day-dow">Sunday</span>
-          <span class="location-badge hokkaido">Hokkaido</span>
-        </div>
-        <div class="day-title">North West of Sapporo - Shakotan &amp; Otaru</div>
-        <div class="day-details">
-          Scenic coastal drive through Shakotan Peninsula and charming Otaru.
-          <ul>
-            <li>Cape Kamui - 神威岬</li>
-            <li>Nozuka Campground, Shakotan</li>
-            <li>Shimamui Coast - 島武意海岸</li>
-            <li>Candle Rock, Shakotan</li>
-            <li>Ebisu Rock &amp; Daikoku Rock, Yoichi</li>
-            <li>Kakizaki Shoten, Yoichi</li>
-            <li>Vineyards of Yoichi - 余市ワイナリー</li>
-            <li>Ranshima Beach, Otaru</li>
-            <li>Otaru Canal - 小樽運河</li>
-            <li>Denuki Kouji, Otaru</li>
-            <li>Kamaei, Otaru</li>
-            <li>Sakaimachi Street - 堺町通り</li>
-            <li>Music Box Museum - オルゴール堂</li>
-            <li>LeTAO, Otaru</li>
-          </ul>
-        </div>
-        <div class="hotel-info"><strong>Hotel:</strong> Sapporo</div>
-        <div class="day-map">
-          <iframe src="https://maps.google.com/maps?saddr=Cape+Kamui,+Shakotan,+Hokkaido&daddr=Shimamui+Coast,+Shakotan+to:Yoichi,+Hokkaido+to:Otaru+Canal,+Otaru+to:Sakaimachi+Street,+Otaru+to:Otaru+Music+Box+Museum,+Otaru&t=&z=10&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
-        </div>
-      </div>
+<!-- ==================== DAY 6 ==================== -->
+<div class="day-card hokkaido">
+<details>
+  <summary>
+    <span class="s-day">Day 6</span>
+    <span class="s-date">Wed Sep 16</span>
+    <span class="s-title">From Sapporo to Kyushu</span>
+    <span class="s-wake"><span>Furano</span></span>
+    <span class="s-sleep"><span>Furano</span></span>
+    <span class="arrow">▶</span>
+  </summary>
+  <div class="day-detail">
+    <p>Full day exploring the Furano area.</p>
+    <h3>Sights</h3>
+    <ul>
+      <li>Shirogane Blue Pond (Aoiike) — 青い池</li>
+    </ul>
+    <span class="tag tag-nature">Nature</span>
+    <span class="location-badge hokkaido">Hokkaido</span>
+    <div class="hotel-info"><strong>Hotel:</strong> Furano</div>
+    <div class="day-map">
+      <iframe src="https://maps.google.com/maps?saddr=Furano,+Hokkaido&daddr=Shirogane+Blue+Pond,+Biei,+Hokkaido&t=&z=10&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</details>
+</div>
 
-      <!-- Day 4 -->
-      <div class="day-card">
-        <div class="day-header">
-          <span class="day-number">Day 4</span>
-          <span class="day-date">Sep 14</span>
-          <span class="day-dow">Monday</span>
-          <span class="location-badge hokkaido">Hokkaido</span>
-        </div>
-        <div class="day-title">South of Sapporo - Noboribetsu - 登別</div>
-        <div class="day-details">
-          Day trip south of Sapporo to the volcanic hot spring town of Noboribetsu.
-        </div>
-        <div class="hotel-info"><strong>Hotel:</strong> Sapporo</div>
-        <div class="day-map">
-          <iframe src="https://maps.google.com/maps?saddr=Sapporo+Station,+Sapporo&daddr=Noboribetsu,+Hokkaido&t=&z=9&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
-        </div>
-      </div>
+<!-- ==================== DAY 7 ==================== -->
+<div class="day-card flight">
+<details>
+  <summary>
+    <span class="s-day">Day 7</span>
+    <span class="s-date">Thu Sep 17</span>
+    <span class="s-title">Hokkaido → Kyushu ✈ 福岡</span>
+    <span class="s-wake"><span>Furano</span></span>
+    <span class="s-sleep"><span>Fukuoka</span></span>
+    <span class="arrow">▶</span>
+  </summary>
+  <div class="day-detail">
+    <div class="time-block">
+      <b>Morning:</b> Drive back to New Chitose Airport / Sapporo Airport. Return rental car.
+    </div>
+    <div class="time-block">
+      <b>Afternoon:</b> Flight from Sapporo to Fukuoka (Kyushu).
+    </div>
+    <span class="tag tag-drive">Transit</span>
+    <span class="location-badge transit">Transit</span>
+    <div class="hotel-info"><strong>Hotel:</strong> Fukuoka</div>
+    <div class="day-map">
+      <iframe src="https://maps.google.com/maps?saddr=New+Chitose+Airport,+Hokkaido&daddr=Fukuoka+Airport,+Fukuoka&t=&z=6&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</details>
+</div>
 
-      <!-- Days 5-7 -->
-      <div class="unplanned-group">
-        <div class="day-header">
-          <span class="day-number">Days 5-7</span>
-          <span class="day-date">Sep 15 - 17</span>
-          <span class="day-dow">Tue - Thu</span>
-          <span class="location-badge hokkaido">Hokkaido</span>
-        </div>
-        <div class="unplanned-label">Hokkaido - To be planned</div>
-        <div class="unplanned-note">More Hokkaido adventures await. Possible areas: Furano, Biei, Asahikawa, Hakodate...</div>
-        <div class="day-map">
-          <iframe src="https://maps.google.com/maps?q=Hokkaido,+Japan&t=&z=7&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
-        </div>
-      </div>
+<!-- ==================== DAYS 8-15: KYUSHU ==================== -->
+<div class="day-card kyushu unplanned">
+<details>
+  <summary>
+    <span class="s-day">Days 8-15</span>
+    <span class="s-date">Sep 18 – 25</span>
+    <span class="s-title">Kyushu — To Be Planned 九州</span>
+    <span class="s-wake"><span>Kyushu</span></span>
+    <span class="s-sleep"><span>Kyushu</span></span>
+    <span class="arrow">▶</span>
+  </summary>
+  <div class="day-detail">
+    <p>8 days exploring Kyushu island. Itinerary to be planned.</p>
+    <div class="tip">Possible areas: Fukuoka, Nagasaki, Kumamoto, Beppu, Yakushima, Kagoshima, Aso volcano...</div>
+    <span class="location-badge kyushu">Kyushu</span>
+    <div class="day-map">
+      <iframe src="https://maps.google.com/maps?q=Kyushu,+Japan&t=&z=7&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</details>
+</div>
 
-      <!-- Days 8-18 -->
-      <div class="unplanned-group">
-        <div class="day-header">
-          <span class="day-number">Days 8-18</span>
-          <span class="day-date">Sep 18 - 28</span>
-          <span class="day-dow">Fri - Sun</span>
-        </div>
-        <div class="unplanned-label">Open days - To be planned (11 days)</div>
-        <div class="unplanned-note">The heart of the trip. Kyoto, Osaka, Nara, Hiroshima, Alps...? The possibilities are endless.</div>
-        <div class="day-map">
-          <iframe src="https://maps.google.com/maps?q=Japan&t=&z=6&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
-        </div>
-      </div>
+<!-- ==================== DAY 16 ==================== -->
+<div class="day-card kumano">
+<details>
+  <summary>
+    <span class="s-day">Day 16</span>
+    <span class="s-date">Sat Sep 26</span>
+    <span class="s-title">Kumano Kodo Day 1 — 熊野古道</span>
+    <span class="s-wake"><span>—</span></span>
+    <span class="s-sleep"><span>Kumano</span></span>
+    <span class="arrow">▶</span>
+  </summary>
+  <div class="day-detail">
+    <p>Begin the ancient Kumano Kodo pilgrimage trail — a UNESCO World Heritage Site.</p>
+    <span class="tag tag-hike">Hiking</span>
+    <span class="tag tag-nature">Nature</span>
+    <span class="tag tag-culture">Culture</span>
+    <span class="location-badge kumano">Kumano Kodo</span>
+    <div class="day-map">
+      <iframe src="https://maps.google.com/maps?q=Kumano+Kodo,+Wakayama,+Japan&t=&z=10&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</details>
+</div>
 
-      <!-- Day 19 -->
-      <div class="day-card">
-        <div class="day-header">
-          <span class="day-number">Day 19</span>
-          <span class="day-date">Sep 29</span>
-          <span class="day-dow">Tuesday</span>
-          <span class="location-badge">Tokyo</span>
-        </div>
-        <div class="day-title">Return to Tokyo - 東京</div>
-        <div class="day-details">
-          Back in Tokyo for the final stretch.
-        </div>
-        <div class="hotel-info"><strong>Hotel:</strong> Tokyo</div>
-        <div class="day-map">
-          <iframe src="https://maps.google.com/maps?q=Tokyo,+Japan&t=&z=11&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
-        </div>
-      </div>
+<!-- ==================== DAY 17 ==================== -->
+<div class="day-card kumano">
+<details>
+  <summary>
+    <span class="s-day">Day 17</span>
+    <span class="s-date">Sun Sep 27</span>
+    <span class="s-title">Kumano Kodo Day 2 — 熊野古道</span>
+    <span class="s-wake"><span>Kumano</span></span>
+    <span class="s-sleep"><span>Kumano</span></span>
+    <span class="arrow">▶</span>
+  </summary>
+  <div class="day-detail">
+    <p>Continue hiking the Kumano Kodo trail through ancient cedar forests and mountain shrines.</p>
+    <span class="tag tag-hike">Hiking</span>
+    <span class="tag tag-nature">Nature</span>
+    <span class="location-badge kumano">Kumano Kodo</span>
+  </div>
+</details>
+</div>
 
-      <!-- Day 20 -->
-      <div class="day-card">
-        <div class="day-header">
-          <span class="day-number">Day 20</span>
-          <span class="day-date">Sep 30</span>
-          <span class="day-dow">Wednesday</span>
-          <span class="location-badge">Tokyo</span>
-        </div>
-        <div class="day-title">Tokyo Exploration - 東京散策</div>
-        <div class="day-details">
-          Full day in Tokyo.
-        </div>
-        <div class="hotel-info"><strong>Hotel:</strong> Tokyo</div>
-        <div class="day-map">
-          <iframe src="https://maps.google.com/maps?q=Tokyo,+Japan&t=&z=12&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
-        </div>
-      </div>
+<!-- ==================== DAY 18 ==================== -->
+<div class="day-card kumano">
+<details>
+  <summary>
+    <span class="s-day">Day 18</span>
+    <span class="s-date">Mon Sep 28</span>
+    <span class="s-title">Kumano Kodo Day 3 → Tokyo</span>
+    <span class="s-wake"><span>Kumano</span></span>
+    <span class="s-sleep"><span>Tokyo</span></span>
+    <span class="arrow">▶</span>
+  </summary>
+  <div class="day-detail">
+    <p>Final day on the trail, then travel to Tokyo.</p>
+    <span class="tag tag-hike">Hiking</span>
+    <span class="tag tag-drive">Transit</span>
+    <span class="location-badge kumano">Kumano Kodo</span>
+    <div class="hotel-info"><strong>Hotel:</strong> stayme THE HOTEL Ueno Ekimae</div>
+  </div>
+</details>
+</div>
 
-      <!-- Day 21 -->
-      <div class="day-card flight">
-        <div class="day-header">
-          <span class="day-number">Day 21</span>
-          <span class="day-date">Oct 1</span>
-          <span class="day-dow">Thursday</span>
-          <span class="location-badge transit">Departure</span>
-        </div>
-        <div class="day-title">Sayonara Japan - さようなら日本</div>
-        <div class="day-details">
-          <ul>
-            <li>Last day in Tokyo</li>
-            <li>Flight home at 21:30</li>
-          </ul>
-        </div>
-        <div class="day-map">
-          <iframe src="https://maps.google.com/maps?q=Narita+International+Airport,+Japan&t=&z=11&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
-        </div>
-      </div>
+<!-- ==================== DAY 19 ==================== -->
+<div class="day-card">
+<details>
+  <summary>
+    <span class="s-day">Day 19</span>
+    <span class="s-date">Tue Sep 29</span>
+    <span class="s-title">Tokyo Day 1 — 東京</span>
+    <span class="s-wake"><span>Tokyo</span></span>
+    <span class="s-sleep"><span>Tokyo</span></span>
+    <span class="arrow">▶</span>
+  </summary>
+  <div class="day-detail">
+    <p>First full day exploring Tokyo.</p>
+    <span class="tag tag-city">City</span>
+    <span class="tag tag-culture">Culture</span>
+    <span class="location-badge">Tokyo</span>
+    <div class="hotel-info"><strong>Hotel:</strong> Tokyo</div>
+    <div class="day-map">
+      <iframe src="https://maps.google.com/maps?q=Tokyo,+Japan&t=&z=12&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</details>
+</div>
 
-    </div><!-- /timeline -->
+<!-- ==================== DAY 20 ==================== -->
+<div class="day-card">
+<details>
+  <summary>
+    <span class="s-day">Day 20</span>
+    <span class="s-date">Wed Sep 30</span>
+    <span class="s-title">Tokyo Day 2 — 東京散策</span>
+    <span class="s-wake"><span>Tokyo</span></span>
+    <span class="s-sleep"><span>Tokyo</span></span>
+    <span class="arrow">▶</span>
+  </summary>
+  <div class="day-detail">
+    <p>Second full day in Tokyo.</p>
+    <span class="tag tag-city">City</span>
+    <span class="tag tag-culture">Culture</span>
+    <span class="location-badge">Tokyo</span>
+    <div class="hotel-info"><strong>Hotel:</strong> Tokyo</div>
+    <div class="day-map">
+      <iframe src="https://maps.google.com/maps?q=Tokyo,+Japan&t=&z=12&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</details>
+</div>
 
-  </div><!-- /content -->
+<!-- ==================== DAY 21 ==================== -->
+<div class="day-card flight">
+<details>
+  <summary>
+    <span class="s-day">Day 21</span>
+    <span class="s-date">Thu Oct 1</span>
+    <span class="s-title">Sayonara Japan — さようなら日本</span>
+    <span class="s-wake"><span>Tokyo</span></span>
+    <span class="s-sleep"><span>Plane ✈</span></span>
+    <span class="arrow">▶</span>
+  </summary>
+  <div class="day-detail">
+    <div class="time-block">
+      <b>Day:</b> Last day in Tokyo — shopping, sightseeing, final meals.
+    </div>
+    <div class="time-block">
+      <b>Evening:</b> Flight home at 21:30.
+    </div>
+    <span class="tag tag-drive">Transit</span>
+    <span class="tag tag-city">City</span>
+    <span class="location-badge transit">Departure</span>
+    <div class="day-map">
+      <iframe src="https://maps.google.com/maps?q=Narita+International+Airport,+Japan&t=&z=11&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</details>
+</div>
 
-  <footer>
-    <div class="jp-footer">良い旅を</div>
-    <p>Have a wonderful journey</p>
-  </footer>
+<div class="legend">
+  <span class="tag tag-city">City</span>
+  <span class="tag tag-nature">Nature</span>
+  <span class="tag tag-food">Food</span>
+  <span class="tag tag-culture">Culture</span>
+  <span class="tag tag-onsen">Onsen</span>
+  <span class="tag tag-hike">Hiking</span>
+  <span class="tag tag-drive">Drive/Transit</span>
+</div>
+
+<footer>
+  <div class="jp-footer">良い旅を</div>
+  <p>Have a wonderful journey</p>
+</footer>
 
 </body>
 </html>
